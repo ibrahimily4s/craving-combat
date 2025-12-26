@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Craving Combat - Quit Smoking Journey</title>
+    <meta name="description" content="A calm, zen approach to quitting smoking through mindful mini-games and progress tracking">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Particle Background Canvas -->
+    <canvas id="particles-bg"></canvas>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+        
+        <!-- Onboarding Screen -->
+        <section id="onboarding-screen" class="screen active">
+            <div class="glass-card onboarding-card">
+                <h1 class="app-title">Craving Combat</h1>
+                <p class="subtitle">Your mindful journey to freedom</p>
+                
+                <div class="onboarding-form">
+                    <div class="form-group">
+                        <label for="quit-date">When did you quit?</label>
+                        <input type="date" id="quit-date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cig-cost">Cost per pack ($)</label>
+                        <input type="number" id="cig-cost" placeholder="10.00" step="0.01" min="0" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cigs-per-day">Cigarettes per day</label>
+                        <input type="number" id="cigs-per-day" placeholder="20" min="1" required>
+                    </div>
+                    
+                    <button class="btn btn-primary" id="start-journey">Begin Journey</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Screen -->
+        <section id="dashboard-screen" class="screen">
+            <div class="dashboard-header">
+                <h1>Your Journey</h1>
+                <div class="level-badge">
+                    <span class="level-label">Level</span>
+                    <span class="level-number" id="user-level">1</span>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="glass-card stat-card">
+                    <div class="stat-icon">🕐</div>
+                    <div class="stat-value" id="time-smoke-free">0d 0h</div>
+                    <div class="stat-label">Smoke Free</div>
+                </div>
+                
+                <div class="glass-card stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-value" id="money-saved">$0</div>
+                    <div class="stat-label">Money Saved</div>
+                </div>
+                
+                <div class="glass-card stat-card">
+                    <div class="stat-icon">🚭</div>
+                    <div class="stat-value" id="cigs-not-smoked">0</div>
+                    <div class="stat-label">Not Smoked</div>
+                </div>
+                
+                <div class="glass-card stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-value" id="current-streak">0</div>
+                    <div class="stat-label">Day Streak</div>
+                </div>
+            </div>
+
+            <!-- Craving Button -->
+            <div class="craving-section">
+                <button class="btn btn-craving" id="craving-btn">
+                    <span class="btn-icon">🧘</span>
+                    <span>I'm Having a Craving</span>
+                </button>
+                <p class="craving-count">Cravings Resisted: <span id="cravings-resisted">0</span></p>
+            </div>
+
+            <!-- XP Progress -->
+            <div class="glass-card xp-card">
+                <div class="xp-header">
+                    <span>Experience</span>
+                    <span id="xp-text">0 / 100 XP</span>
+                </div>
+                <div class="xp-bar">
+                    <div class="xp-fill" id="xp-fill" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Health Milestones -->
+            <div class="glass-card milestones-card">
+                <h2>Health Recovery</h2>
+                <div class="milestones-list" id="milestones-list">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Achievements -->
+            <div class="glass-card achievements-card">
+                <h2>Achievements</h2>
+                <div class="achievements-grid" id="achievements-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="bottom-nav">
+                <button class="nav-btn active" data-screen="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-btn" data-screen="games">
+                    <span class="nav-icon">🎮</span>
+                    <span>Games</span>
+                </button>
+                <button class="nav-btn" data-screen="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Settings</span>
+                </button>
+            </nav>
+        </section>
+
+        <!-- Game Selection Screen -->
+        <section id="games-screen" class="screen">
+            <div class="screen-header">
+                <button class="btn-back" id="back-to-dashboard">←</button>
+                <h1>Choose Your Focus</h1>
+            </div>
+
+            <div class="games-grid">
+                <div class="glass-card game-card" data-game="breath-flow">
+                    <div class="game-icon">🌬️</div>
+                    <h3>Breath Flow</h3>
+                    <p>Guided breathing meditation with calming visuals</p>
+                    <div class="game-meta">
+                        <span>⏱️ 5 min</span>
+                        <span>✨ +50 XP</span>
+                    </div>
+                    <button class="btn btn-secondary">Start</button>
+                </div>
+
+                <div class="glass-card game-card" data-game="zen-patterns">
+                    <div class="game-icon">🔷</div>
+                    <h3>Zen Patterns</h3>
+                    <p>Mindful pattern matching to calm your mind</p>
+                    <div class="game-meta">
+                        <span>⏱️ 3-5 min</span>
+                        <span>✨ +40 XP</span>
+                    </div>
+                    <button class="btn btn-secondary">Start</button>
+                </div>
+
+                <div class="glass-card game-card" data-game="focus-orb">
+                    <div class="game-icon">⭕</div>
+                    <h3>Focus Orb</h3>
+                    <p>Meditation exercise to center your awareness</p>
+                    <div class="game-meta">
+                        <span>⏱️ 4 min</span>
+                        <span>✨ +45 XP</span>
+                    </div>
+                    <button class="btn btn-secondary">Start</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Play Screen -->
+        <section id="gameplay-screen" class="screen">
+            <div class="game-container">
+                <div class="game-header">
+                    <button class="btn-back" id="exit-game">✕</button>
+                    <h2 id="game-title">Game</h2>
+                    <div class="game-timer" id="game-timer">5:00</div>
+                </div>
+                
+                <canvas id="game-canvas"></canvas>
+                
+                <div class="game-instructions" id="game-instructions">
+                    <!-- Populated by game -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Complete Screen -->
+        <section id="complete-screen" class="screen">
+            <div class="glass-card complete-card">
+                <div class="complete-icon">✨</div>
+                <h1>Craving Conquered!</h1>
+                <p class="complete-message">You've taken another step towards freedom</p>
+                
+                <div class="rewards">
+                    <div class="reward-item">
+                        <span class="reward-label">XP Earned</span>
+                        <span class="reward-value" id="xp-earned">+50</span>
+                    </div>
+                    <div class="reward-item">
+                        <span class="reward-label">Total Resisted</span>
+                        <span class="reward-value" id="total-resisted">1</span>
+                    </div>
+                </div>
+
+                <div class="level-up-notification" id="level-up-notification" style="display: none;">
+                    <h3>🎉 Level Up!</h3>
+                    <p>You've reached Level <span id="new-level">2</span></p>
+                </div>
+
+                <button class="btn btn-primary" id="back-to-dashboard-complete">Continue Journey</button>
+            </div>
+        </section>
+
+        <!-- Settings Screen -->
+        <section id="settings-screen" class="screen">
+            <div class="screen-header">
+                <button class="btn-back" id="back-from-settings">←</button>
+                <h1>Settings</h1>
+            </div>
+
+            <div class="glass-card settings-card">
+                <h3>Your Information</h3>
+                <div class="settings-group">
+                    <label>Quit Date</label>
+                    <input type="date" id="settings-quit-date">
+                </div>
+                <div class="settings-group">
+                    <label>Cost per Pack ($)</label>
+                    <input type="number" id="settings-cig-cost" step="0.01">
+                </div>
+                <div class="settings-group">
+                    <label>Cigarettes per Day</label>
+                    <input type="number" id="settings-cigs-per-day">
+                </div>
+                <button class="btn btn-secondary" id="save-settings">Save Changes</button>
+            </div>
+
+            <div class="glass-card settings-card">
+                <h3>Data</h3>
+                <button class="btn btn-danger" id="reset-data">Reset All Data</button>
+                <p class="warning-text">⚠️ This will erase all your progress</p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="data/health-milestones.js"></script>
+    <script src="utils/particles.js"></script>
+    <script src="utils/achievements.js"></script>
+    <script src="games/breath-flow.js"></script>
+    <script src="games/zen-patterns.js"></script>
+    <script src="games/focus-orb.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
